@@ -1,11 +1,11 @@
 # Auto-generated Google Scholar metrics. Edit manually only if the updater is disabled.
 profile_url: "https://scholar.google.com/citations?user=KoUPm0MAAAAJ&hl=en"
 author_id: "KoUPm0MAAAAJ"
-last_updated: "2026-11-30"
+last_updated: "2026-12-07"
 metrics:
   citations:
-    all: 1104
-    since_2021: 1102
+    all: 1114
+    since_2021: 1112
   h_index:
     all: 21
     since_2021: 21
@@ -18,7 +18,7 @@ yearly_citations:
   "2023": 6
   "2024": 69
   "2025": 499
-  "2026": 514
+  "2026": 524
 yearly:
   - year: 2022
     citations: 0
@@ -29,4 +29,4 @@ yearly:
   - year: 2025
     citations: 499
   - year: 2026
-    citations: 514
+    citations: 524
