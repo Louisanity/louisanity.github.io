@@ -1,7 +1,8 @@
 ---
 title: "Generative Quantum-Inspired Kolmogorov–Arnold Eigensolver"
 collection: publications
-category: manuscripts
+category: preprints
+status: preprint
 permalink: /publication/2026-generative-qkan-eigensolver
 excerpt: "A quantum-inspired Kolmogorov–Arnold eigensolver for parameter-efficient quantum chemistry workflows."
 date: 2026-05-06

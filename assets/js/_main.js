@@ -23,6 +23,7 @@ $(document).ready(function () {
       $("html").removeAttr("data-theme");
       $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
     }
+    $('#theme-toggle button').attr('aria-pressed', String(use_theme === 'dark'));
   };
 
   setTheme();

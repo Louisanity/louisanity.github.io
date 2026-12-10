@@ -1,0 +1,60 @@
+# Shared profile content. Keep formal appointment titles aligned with the CV.
+name: "Dr Kuan-Cheng (Louis) Chen"
+short_name: "Dr Louis Chen"
+primary_identity: "Quantum AI Scientist"
+secondary_identity: "Guest Lecturer"
+headline: "Algorithmic foundations of scalable quantum computing."
+introduction: >-
+  I study how quantum computation can scale across networked processors and
+  integrate with classical computing systems. My research connects distributed
+  quantum computing, quantum machine learning and quantum–HPC, with an emphasis
+  on algorithms, resource constraints and reproducible evaluation.
+research_question: >-
+  How can we design quantum algorithms and architectures that scale together,
+  and establish when they offer useful capabilities under realistic resource constraints?
+updated: "2026-12-10"
+appointments:
+  - institution: "Imperial College London"
+    role: "Postdoctoral Research Associate · Guest Lecturer"
+    context: "Imperial QuEST · Distributed quantum computing, algorithms and quantum software."
+    url: "https://www.imperial.ac.uk/people/kuan-cheng.chen17"
+  - institution: "JIJ Europe Ltd."
+    role: "Global R&D Manager"
+    context: "Hybrid quantum–classical algorithms, optimisation, benchmarking and quantum–HPC."
+  - institution: "HBKU QC2"
+    role: "Research Professor"
+    context: "Quantum machine learning and quantum AI for scientific and engineering applications."
+connections:
+  - name: "Imperial QuEST"
+    flag: "🇬🇧"
+    country: "United Kingdom"
+    context: "Quantum algorithms and distributed computation"
+  - name: "JIJ Europe"
+    flag: "🇯🇵"
+    country: "Japan"
+    context: "Industrial research and hybrid optimisation"
+  - name: "HBKU QC2"
+    flag: "🇶🇦"
+    country: "Qatar"
+    context: "Quantum AI and learning research"
+previous_experience:
+  - name: "TSMC"
+    flag: "🇹🇼"
+    country: "Taiwan"
+    context: "Previous industry experience"
+programmes:
+  - number: "01"
+    title: "Distributed quantum computing"
+    question: "How should computation be organised across networked quantum processors?"
+    summary: "Algorithms, compilation and resource orchestration that account for entanglement, communication, memory and hardware topology."
+    url: "/research/distributed-quantum-computing/"
+  - number: "02"
+    title: "Quantum AI and learning"
+    question: "When do quantum learning methods offer useful capabilities?"
+    summary: "Quantum kernels, variational models and distributed learning, evaluated through their computational requirements and comparison with classical methods."
+    url: "/research/quantum-machine-learning/"
+  - number: "03"
+    title: "Quantum–HPC and benchmarking"
+    question: "How can we evaluate quantum workflows from algorithm to application?"
+    summary: "Tensor-network simulation, compilation and resource analysis across quantum processors, GPUs and classical computing infrastructure."
+    url: "/research/quantum-compilation-benchmarking/"

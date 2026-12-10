@@ -1,0 +1,14 @@
+# Each permalink resolves to a publication record. Titles, venues, dates and
+# resource links are read from that record by selected-publications.html.
+- permalink: /publication/2026-nature-photonics-extensible-universal-photonic-quantum-computing
+  theme: Photonic quantum architectures
+  contribution: "Examines nonlinearity and extensibility as ingredients for universal photonic quantum computation, connecting architectural design with optical quantum information processing."
+- permalink: /publication/2026-ieee-internet-computing-adaptive-resource-orchestration
+  theme: Distributed quantum computing
+  contribution: "Studies how entanglement generation, scheduling and quantum–HPC operation can be coordinated across modular quantum processors."
+- permalink: /publication/2025-05-25-distributed-qaoa-wsn-iscas
+  theme: Compilation and optimisation
+  contribution: "Combines spectral clustering, distributed QAOA and a QUBO formulation to investigate resource-efficient compilation for wireless sensor network routing."
+- permalink: /publication/2025-02-20-qsvm-tensor-networks
+  theme: Quantum learning and high-performance computing
+  contribution: "Uses tensor networks, cuTensorNet and MPI to simulate quantum support vector machines, providing a computational route to evaluating large-qubit learning models."

@@ -1,0 +1,39 @@
+---
+layout: portfolio
+title: "Projects and research software"
+description: "Research organised around photonic learning, distributed quantum software and reproducible quantum–HPC evaluation."
+permalink: /projects/
+author_profile: false
+portfolio: true
+---
+
+<div class="rp-page">
+  <section class="rp-section" aria-labelledby="supported-projects">
+    <h2 id="supported-projects">Selected projects and research exchanges</h2>
+    <p class="rp-section-intro">These projects connect questions about quantum learning and distributed computation with photonic processors and classical computing infrastructure.</p>
+    {% include project-cards.html %}
+  </section>
+  <section class="rp-section" aria-labelledby="research-software">
+    <p class="rp-eyebrow">Methods and tools</p>
+    <h2 id="research-software">Research software and reproducibility</h2>
+    <div class="rp-grid rp-grid--2">
+      <article class="rp-card">
+        <p class="rp-card-meta">Quantum processor benchmarking · IEEE QCE 2024</p>
+        <h3>HamilToniQ</h3>
+        <p>An open-source benchmarking toolkit for quantum computers, introducing the H-Score to evaluate QAOA-based workloads across quantum processors.</p>
+        {% assign hamiltoniq = site.publications | where: "title", "HamilToniQ: An Open-Source Benchmark Toolkit for Quantum Computers" | first %}
+        {% if hamiltoniq %}<a class="rp-link" href="{{ hamiltoniq.url | relative_url }}">Read the toolkit paper <span aria-hidden="true">↗</span></a>{% endif %}
+      </article>
+      <article class="rp-card">
+        <h3>Algorithms and computational workflows</h3>
+        <p>My computational work spans quantum circuit compilation, tensor-network simulation, hybrid optimisation and quantum learning. Reproducible evaluation requires reporting assumptions, baselines and the resources used across the full workflow.</p>
+        <div class="rp-profile-links"><a href="https://github.com/{{ site.author.github }}">Browse GitHub</a><a href="{{ '/research/quantum-compilation-benchmarking/' | relative_url }}">Benchmarking research</a></div>
+      </article>
+    </div>
+  </section>
+  <section class="rp-section rp-callout" aria-labelledby="project-enquiries">
+    <h2 id="project-enquiries">Developing a shared research project</h2>
+    <p>I welcome discussions about joint projects that connect a well-defined scientific question with complementary theoretical, computational or experimental expertise.</p>
+    <a class="rp-link" href="{{ '/collaborations/' | relative_url }}">Collaborations and mentorship <span aria-hidden="true">↗</span></a>
+  </section>
+</div>

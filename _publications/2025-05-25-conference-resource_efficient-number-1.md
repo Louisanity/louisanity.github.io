@@ -14,8 +14,8 @@ This paper presents a **resource-efficient compilation framework** for **distrib
 
 * Use of **spectral clustering** for network partitioning and **distributed QAOA** for subgraph optimization.  
 * Formulation of the WSN routing task as a **Quadratic Unconstrained Binary Optimization (QUBO)** problem, enabling quantum-based solution strategies.  
-* Demonstrated **energy savings and scalability** over classical algorithms, supporting efficient WSN operation in complex deployments.
+* Evaluation of **routing objectives and computational resource requirements** in the wireless sensor network setting.
 
-This work showcases the **practical potential of quantum computing** in wireless communications, offering scalable, low-energy solutions for next-generation network optimization challenges.
+The study connects distributed circuit compilation with a structured wireless-network optimisation problem. Routing-energy objectives and the computational cost of executing the optimisation are distinct quantities.
 
 ![Resource-Efficient Distributed Quantum Compilation for WSN Routing](https://louisanity.github.io/images/dis-qaoa_wireless.jpeg)

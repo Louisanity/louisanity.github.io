@@ -1,57 +1,52 @@
 ---
-title: "Data Engineering and Machine Learning"
+title: Data Engineering and Machine Learning
 collection: teaching
-type: "Undergraduate course"
-code: CIVE70122 
+type: Undergraduate course
+code: CIVE70122
 permalink: /teaching/2025-spring-cive70122
-venue: "Imperial College London, Department of Civil and Environmental Engineering"
+venue: Imperial College London, Department of Civil and Environmental Engineering
 date: 2025-01-04
-location: "London, United Kingdom"
+location: London, United Kingdom
+layout: portfolio
+role: Guest lecturer
+description: Guest teaching across nine sessions for CIVE70122, covering data workflows,
+  machine learning, visualisation and group projects.
+excerpt: Guest teaching across nine sessions for CIVE70122, covering data workflows,
+  machine learning, visualisation and group projects.
+author_profile: false
+portfolio: true
 ---
 
-## Teaching Overview
-During the official Spring Term at Imperial College London, I served as a guest lecturer for the undergraduate module CIVE70122: Data Engineering, hosted by the Department of Civil and Environmental Engineering. This module focused on the practical application of data engineering and machine learning techniques for solving real-world analytical problems.
+<div class="rp-page">
+  <section class="rp-section" aria-labelledby="teaching-role">
+    <p class="rp-eyebrow">Guest lecturer · 2025</p>
+    <h2 id="teaching-role">Imperial College London, Department of Civil and Environmental Engineering</h2>
+    <p class="rp-card-meta">Undergraduate course · Module CIVE70122</p>
+    <p class="rp-lead">I led nine sessions as a guest lecturer for CIVE70122 in Imperial College London’s Department of Civil and Environmental Engineering. My sessions connected data processing, machine learning and visual communication through practical Python-based workflows.</p>
+  </section>
 
-The course was designed to provide students with a hands-on, end-to-end understanding of modern data workflows — including data preprocessing, modelling, evaluation, and visual communication — through weekly applied sessions.
+  <section class="rp-section" aria-labelledby="teaching-section-1">
+    <h2 id="teaching-section-1">Teaching contribution</h2>
+    <p>I led sessions on setting up a data-analysis environment, processing data, building models and evaluating their results. I also supervised and evaluated group project presentations, providing feedback on modelling decisions, reproducibility and scientific communication.</p>
+  </section>
 
-## Teaching Contributions  
+  <section class="rp-section" aria-labelledby="teaching-section-2">
+    <h2 id="teaching-section-2">Topics covered</h2>
+    <ul class="rp-list"><li>Python and Jupyter workflows; data preparation, feature engineering and interactive dashboards.</li><li>Regression, neural networks, clustering and reinforcement learning.</li><li>Statistical model comparison, retrieval-augmented generation and transformer models.</li><li>Visual comparison of models and presentation of complete data-analysis projects.</li></ul>
+  </section>
 
-As a guest lecturer, I led the following instructional sessions:
+  <section class="rp-section" aria-labelledby="teaching-section-3">
+    <h2 id="teaching-section-3">Module assessment context</h2>
+    <p>The module assessment comprised coursework (35%) and a group project (65%). The group project brought together dataset analysis, model selection, visualisation and an oral presentation.</p>
+  </section>
 
-- **Session 1: Introduction and Lab Setup**  
-  Introduced core concepts of data engineering, including structured/unstructured data types, ML pipelines, and infrastructure setup using Python, Jupyter Notebooks, and essential libraries (pandas, NumPy, scikit-learn).
+  <section class="rp-section" aria-labelledby="teaching-section-4">
+    <h2 id="teaching-section-4">Teaching approach</h2>
+    <p>Applied sessions connected individual techniques with an end-to-end data workflow. Students were encouraged to justify modelling choices and use both quantitative evaluation and clear visualisation to communicate findings.</p>
+  </section>
 
-- **Session 2: Data Processing, Dashboard Development, and Visualisation**  
-  Covered advanced data wrangling and feature engineering techniques. Demonstrated the use of interactive dashboard tools (e.g. Plotly Dash, Streamlit) for visualising multidimensional data.
-
-- **Session 3: Implementing Regression Models**  
-  Taught fundamental regression algorithms including linear, ridge, and polynomial regression. Emphasised pipeline integration, error metrics (RMSE, MAE), and diagnostic plotting.
-
-- **Session 4: Neural Network Implementation**  
-  Delivered practical instruction on implementing feedforward neural networks using TensorFlow/Keras. Topics included architecture definition, training/validation loops, and tuning hyperparameters.
-
-- **Session 5: Clustering Applications**  
-  Introduced unsupervised learning methods such as K-Means, DBSCAN, and Agglomerative Clustering. Covered cluster validity metrics (e.g., silhouette score) and visual interpretation techniques.
-
-- **Session 6: Reinforcement Learning Applications**  
-  Explored the fundamentals of reinforcement learning, including Q-learning and reward-based optimisation. Illustrated basic implementations using OpenAI Gym for interactive learning.
-
-- **Session 7: Statistical Comparison of Machine Learning Models & Retrieval-Augmented Generation**  
-  Provided techniques for statistically comparing machine learning models (paired t-tests, non-parametric tests). Introduced Retrieval-Augmented Generation (RAG) as an emerging paradigm for combining information retrieval with generative AI.
-
-- **Session 8: Comparative Visualisation of ML Techniques & Transformers (NLP)**  
-  Explained comparative analysis strategies using parallel visualisations and confusion matrices. Covered the foundations of transformer architectures (e.g., BERT, GPT) and their relevance to structured and semi-structured data.
-
-- **Session 9: Group Project Presentations**  
-  Supervised and evaluated final group projects involving full-stack data pipelines, ML model deployment, and live dashboard demonstrations. Provided feedback on modelling decisions, presentation clarity, and reproducibility.
-
-Assessment Framework  
----------------------
-
-- **35% Coursework**  
-  Weekly applied tasks, where students iteratively implemented and tested components of a unified data engineering pipeline.
-
-- **65% Group Project**  
-  Capstone project involving dataset analysis, ML model selection, visualisation development, and oral presentation. Assessment focused on technical rigour, teamwork, and communication.
-
-This teaching engagement demonstrated my commitment to equipping students with industry-relevant, transferable skills in data science, machine learning, and applied engineering analytics.
+  <nav class="rp-actions" aria-label="Related teaching pages">
+    <a class="rp-button rp-button--secondary" href="{{ '/teaching/' | relative_url }}">All teaching activities</a>
+    <a class="rp-button rp-button--secondary" href="{{ '/research/' | relative_url }}">Research programme</a>
+  </nav>
+</div>

@@ -1,73 +1,68 @@
 ---
-layout: archive
-title: "Teaching"
+layout: portfolio
+title: "Teaching and mentorship"
+description: "Connecting mathematical foundations, computational practice and independent scientific judgement."
 permalink: /teaching/
 author_profile: false
-classes: wide lc-interior-shell
+portfolio: true
 ---
 
-{% include base_path %}
-
-<style>
-  .page__title, .archive__subtitle { display: none !important; }
-</style>
-
-<div class="lc-modern-page lc-teaching-page lc-interior-page">
-  <section class="lc-page-hero lc-page-hero-compact" aria-label="Teaching introduction">
-    <div class="lc-page-hero-copy">
-      <div class="lc-eyebrow"><span class="lc-status-dot"></span> Teaching · mentorship · supervision</div>
-      <h1>Teaching &amp; mentorship</h1>
-      <p>
-        Teaching and mentoring activities in quantum engineering, quantum information, quantum algorithms, quantum machine learning, and research software development, with an emphasis on translating advanced theory into practical computational workflows.
-      </p>
-      <div class="lc-cta-row lc-cta-row-compact">
-        <a class="lc-button" href="{{ '/cv/' | relative_url }}">View CV</a>
-        <a class="lc-button-secondary" href="{{ '/talks/' | relative_url }}">Talks</a>
-        <a class="lc-button-secondary" href="{{ '/#contact' | relative_url }}">Contact</a>
-      </div>
-    </div>
-    <div class="lc-page-metrics" aria-label="Teaching focus">
-      <div><strong>Quantum</strong><span>Algorithms and information</span></div>
-      <div><strong>QML</strong><span>Learning models and kernels</span></div>
-      <div><strong>Software</strong><span>Research code and workflows</span></div>
-    </div>
-  </section>
-
-  <section class="lc-section">
-    <div class="lc-section-head lc-section-head-compact">
-      <div>
-        <span class="lc-section-kicker">Teaching profile</span>
-        <h2>Focus areas</h2>
-      </div>
-    </div>
-    <div class="lc-feature-grid lc-feature-grid-compact">
-      <article class="lc-info-card">
-        <h3>Quantum engineering and algorithms</h3>
-        <p>Graduate-level and research-oriented material spanning quantum information, circuit models, compilation, distributed quantum systems, and early fault-tolerant workflows.</p>
+<div class="rp-page">
+  <section class="rp-section" aria-labelledby="teaching-philosophy">
+    <p class="rp-eyebrow">Teaching philosophy</p>
+    <h2 id="teaching-philosophy">From understanding a method to evaluating its use</h2>
+    <p class="rp-lead">I aim to help students connect mathematical ideas with working computational methods. In quantum computing and machine learning, that means understanding both how an algorithm works and what evidence is needed to judge its performance.</p>
+    <p>My teaching combines analytical reasoning, programming, numerical experiments and critical discussion. I encourage students to state assumptions, compare alternatives, document their work and communicate what their results do and do not establish.</p>
+    <div class="rp-grid rp-grid--3">
+      <article class="rp-card">
+        <h3>Build from foundations</h3>
+        <p>Connect formal concepts with physical intuition and worked examples, making advanced topics accessible to students from different disciplinary backgrounds.</p>
       </article>
-      <article class="lc-info-card">
-        <h3>Quantum machine learning and quantum-HPC</h3>
-        <p>Hands-on teaching and mentoring around quantum kernels, quantum neural networks, tensor-network simulation, benchmarking, and reproducible research software.</p>
+      <article class="rp-card">
+        <h3>Learn through implementation</h3>
+        <p>Use programming and computational experiments to connect theoretical models with data, hardware constraints and reproducible research practice.</p>
       </article>
-      <article class="lc-info-card">
-        <h3>Research mentorship</h3>
-        <p>Mentorship for students and early-career researchers developing projects at the interface of quantum computing, high-performance computing, and applied AI.</p>
+      <article class="rp-card">
+        <h3>Develop scientific judgement</h3>
+        <p>Ask students to examine assumptions, interpret uncertainty and justify comparisons, alongside producing technically correct results.</p>
       </article>
     </div>
   </section>
 
-  <section class="lc-section lc-archive-section">
-    <div class="lc-section-head lc-section-head-compact">
-      <div>
-        <span class="lc-section-kicker">Archive</span>
-        <h2>Teaching activities</h2>
-      </div>
+  <section class="rp-section" aria-labelledby="teaching-experience">
+    <div class="rp-section-heading">
+      <p class="rp-eyebrow">Teaching experience</p>
+      <h2 id="teaching-experience">Courses and invited lectures</h2>
     </div>
-
-    <div class="lc-archive-list lc-teaching-list">
-      {% for post in site.teaching reversed %}
-        {% include archive-single.html %}
+    <div class="rp-grid rp-grid--2">
+      {% assign teaching_records = site.teaching | sort: 'date' | reverse %}
+      {% for activity in teaching_records %}
+      <article class="rp-card">
+        <p class="rp-card-meta">{{ activity.date | date: '%Y' }} · {{ activity.role | default: activity.type }}</p>
+        <h3><a href="{{ activity.url | relative_url }}">{{ activity.title }}</a></h3>
+        <p><strong>{{ activity.venue }}</strong></p>
+        <p>{{ activity.description | default: activity.excerpt | strip_html }}</p>
+        <a class="rp-link" href="{{ activity.url | relative_url }}">Teaching contribution and learning objectives →</a>
+      </article>
       {% endfor %}
+    </div>
+  </section>
+
+  <section class="rp-section rp-callout" aria-labelledby="mentoring-approach">
+    <p class="rp-eyebrow">Research mentorship</p>
+    <h2 id="mentoring-approach">Supporting independent researchers</h2>
+    <p>My approach to mentoring is to help researchers turn broad interests into precise questions, choose appropriate methods and build a defensible body of evidence. I place particular emphasis on reproducible code, fair comparisons, careful interpretation and clear scientific writing.</p>
+    <p>I aim to create a collaborative environment in which students can discuss uncertainty, learn across disciplines and progressively take ownership of their research.</p>
+  </section>
+
+  <section class="rp-section" aria-labelledby="curriculum-interests">
+    <p class="rp-eyebrow">Future curriculum development</p>
+    <h2 id="curriculum-interests">Teaching across quantum information and computing</h2>
+    <p>I am interested in developing courses and research projects in quantum algorithms and information, distributed quantum computing, quantum machine learning, and quantum–HPC systems. These areas connect naturally with teaching in algorithms, scientific programming, machine learning and reproducible computational research.</p>
+    <div class="rp-actions">
+      <a class="rp-button" href="{{ '/research/' | relative_url }}">Explore the research programme</a>
+      <a class="rp-button rp-button--secondary" href="{{ '/cv/' | relative_url }}">Academic CV</a>
+      <a class="rp-button rp-button--secondary" href="{{ '/#contact' | relative_url }}">Teaching and research enquiries</a>
     </div>
   </section>
 </div>

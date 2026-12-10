@@ -7,15 +7,14 @@ site_theme      : "default"
 title           : "Dr Louis Chen"
 title_separator : "-"
 name            : "Dr Louis Chen"
-description     : "Postdoctoral Research Associate at Imperial College London working on distributed quantum computing, scalable quantum architectures, quantum algorithms, and quantum error correction."
+description     : "Dr Kuan-Cheng (Louis) Chen — quantum computing research across distributed algorithms, quantum AI and quantum–HPC."
 
 url             : "https://louisanity.github.io"
 baseurl         : ""
 repository      : "Louisanity/louisanity.github.io"
 
-# Recommended Open Graph image.
-# Place this file at /images/site-card.jpg
-og_image        : "/images/site-card.jpg"
+# Existing portrait used for social previews.
+og_image        : "/images/louis-profile-gtc.jpg"
 
 # --------------------------------------------
 # Author profile: left sidebar
@@ -66,7 +65,9 @@ publication_category:
   manuscripts:
     title: "Journal Articles"
   conferences:
-    title: "Conference Papers"
+    title: "Conference and Workshop Papers"
+  preprints:
+    title: "Preprints"
 
 # --------------------------------------------
 # Site-wide options
@@ -183,6 +184,9 @@ exclude:
   - "Rakefile"
   - "README"
   - "README.md"
+  - "docs"
+  - "scripts"
+  - "markdown_generator"
   - "tmp"
   - "vendor"
 
