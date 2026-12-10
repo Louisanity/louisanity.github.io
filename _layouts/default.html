@@ -13,13 +13,14 @@ layout: compress
 
   <body>
 
+    <a class="rp-skip-link" href="#main">Skip to content</a>
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
     {{ content }}
 
     <div class="page__footer">
-      <footer>
+      <footer role="contentinfo">
         {% include footer/custom.html %}
         {% include footer.html %}
       </footer>

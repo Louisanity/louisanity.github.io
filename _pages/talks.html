@@ -3,6 +3,7 @@ layout: archive
 title: "Talks"
 permalink: /talks/
 author_profile: false
+hide_title: true
 classes: wide lc-interior-shell
 ---
 
@@ -15,7 +16,7 @@ classes: wide lc-interior-shell
     display: none !important;
   }
 
-  /* Talks page: filtered 2D map with Taiwan birthplace marker. */
+  /* Selected research presentations with a year-filtered map. */
   .lc-talks-page-premium {
     width: min(1080px, calc(100vw - 2rem));
   }
@@ -489,46 +490,6 @@ classes: wide lc-interior-shell
     filter: saturate(0.72) contrast(1.05) brightness(0.94);
   }
 
-  .lc-talks-page-premium .lc-taiwan-birth-label {
-    color: #0000CD;
-    font-weight: 950;
-    font-size: 0.9rem;
-    line-height: 1;
-    letter-spacing: -0.015em;
-    white-space: nowrap;
-    text-shadow:
-      0 1px 0 rgba(255,255,255,0.92),
-      0 0 18px rgba(255,255,255,0.86);
-  }
-
-  .lc-talks-page-premium .lc-taiwan-birth-label-inner {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    border: 1px solid rgba(0,0,205,0.20);
-    border-radius: 999px;
-    background: rgba(255,255,255,0.76);
-    box-shadow: 0 12px 30px rgba(0,0,205,0.10);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    padding: 0.42rem 0.62rem;
-  }
-
-  html[data-theme="dark"] .lc-talks-page-premium .lc-taiwan-birth-label-inner {
-    background: rgba(31,33,37,0.82);
-    border-color: rgba(184,199,255,0.26);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.26);
-  }
-
-  .lc-talks-page-premium .lc-taiwan-birth-label-dot {
-    display: inline-block;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: #0000CD;
-    box-shadow: 0 0 0 5px rgba(0,0,205,0.12);
-  }
-
   @media (max-width: 980px) {
     .lc-talks-page-premium {
       width: min(100%, calc(100vw - 1rem));
@@ -579,9 +540,6 @@ classes: wide lc-interior-shell
       font-size: 0.82rem;
     }
 
-    .lc-talks-page-premium .lc-taiwan-birth-label {
-      font-size: 0.78rem;
-    }
   }
 </style>
 
@@ -589,14 +547,14 @@ classes: wide lc-interior-shell
   <section class="lc-page-hero lc-page-hero-compact" aria-label="Talks introduction">
     <div class="lc-page-hero-copy">
       <div class="lc-eyebrow"><span class="lc-status-dot"></span> Speaking &amp; presentations</div>
-      <h1>Talks &amp; conference presentations</h1>
+      <h1>Conference and research presentations</h1>
       <p>
-        A selected record of first-author conference presentations and research talks spanning distributed quantum computing,
-        quantum machine learning, quantum-HPC systems, photonic quantum computing, and practical quantum sensing technologies.
+        Selected conference contributions and research presentations on distributed quantum computing,
+        quantum learning, quantum–HPC systems, photonics and quantum sensing. Individual records provide the event and contribution details.
       </p>
       <div class="lc-cta-row lc-cta-row-compact">
         <a class="lc-button" href="{{ '/publications/' | relative_url }}">Publications</a>
-        <a class="lc-button-secondary" href="{{ '/research/' | relative_url }}">Research themes</a>
+        <a class="lc-button-secondary" href="{{ '/research/' | relative_url }}">Research programme</a>
         <a class="lc-button-secondary" href="{{ '/cv/' | relative_url }}">CV</a>
       </div>
     </div>
@@ -604,15 +562,15 @@ classes: wide lc-interior-shell
     <div class="lc-page-metrics lc-page-metrics-talks">
       <div>
         <strong id="lc-talk-metric-total">{{ talk_points | size }}</strong>
-        <span>Presentations mapped</span>
+        <span>Mapped records · all years</span>
       </div>
       <div>
         <strong id="lc-talk-metric-cities">—</strong>
-        <span>Visited locations</span>
+        <span>Locations in view</span>
       </div>
       <div>
         <strong id="lc-talk-metric-countries">—</strong>
-        <span>Countries / regions</span>
+        <span>Countries / regions in view</span>
       </div>
     </div>
   </section>
@@ -620,8 +578,8 @@ classes: wide lc-interior-shell
   <section class="lc-section lc-talk-map-section">
     <div class="lc-section-head lc-section-head-compact">
       <div>
-        <span class="lc-section-kicker">Geographic footprint</span>
-        <h2>Presentation map</h2>
+        <span class="lc-section-kicker">Research dissemination</span>
+        <h2>Selected presentation locations</h2>
       </div>
     </div>
 
@@ -629,26 +587,31 @@ classes: wide lc-interior-shell
       <div class="lc-talk-map-topbar">
         <div class="lc-talk-map-toolbar">
           <div class="lc-talk-map-toolbar__left">
-            <span class="lc-talk-map-badge">Global activity</span>
+            <span class="lc-talk-map-badge">Selected activity</span>
             <span class="lc-talk-map-toolbar__text">Hover a node to inspect the presentation details.</span>
           </div>
           <button id="lc-talk-map-reset" class="lc-talk-map-reset" type="button">Reset view</button>
         </div>
 
-        <div class="lc-talk-filter-panel" aria-label="Filter talks by year">
+        <div class="lc-talk-filter-panel" aria-label="Filter mapped presentations by year">
           <span class="lc-talk-filter-panel__label">Year</span>
-          <div class="lc-talk-filter-pills" role="tablist" aria-label="Talk year filter">
+          <div class="lc-talk-filter-pills" role="group" aria-label="Map year filter">
             <button class="lc-talk-filter-pill is-active" data-year="all" type="button" aria-pressed="true">All</button>
-            <button class="lc-talk-filter-pill" data-year="2025" type="button" aria-pressed="false">2025</button>
-            <button class="lc-talk-filter-pill" data-year="2024" type="button" aria-pressed="false">2024</button>
-            <button class="lc-talk-filter-pill" data-year="2023" type="button" aria-pressed="false">2023</button>
+            {% assign previous_year = '' %}
+            {% for talk in talk_points reversed %}
+              {% assign talk_year = talk.date | date: '%Y' %}
+              {% unless talk_year == previous_year %}
+            <button class="lc-talk-filter-pill" data-year="{{ talk_year }}" type="button" aria-pressed="false">{{ talk_year }}</button>
+                {% assign previous_year = talk_year %}
+              {% endunless %}
+            {% endfor %}
           </div>
         </div>
       </div>
 
       <div class="lc-talk-mini-stats" id="lc-talk-mini-stats">
         <article class="lc-talk-mini-stat">
-          <span class="lc-talk-mini-stat__label">Talks in view</span>
+          <span class="lc-talk-mini-stat__label">Mapped records in view</span>
           <strong id="lc-stat-talks">—</strong>
         </article>
         <article class="lc-talk-mini-stat">
@@ -661,18 +624,18 @@ classes: wide lc-interior-shell
         </article>
         <article class="lc-talk-mini-stat lc-talk-mini-stat-emphasis">
           <span class="lc-talk-mini-stat__label">Current scope</span>
-          <strong id="lc-stat-scope">All years</strong>
+          <strong id="lc-stat-scope">All listed years</strong>
         </article>
       </div>
 
       <div class="lc-talk-map-stage">
-        <div id="lc-talk-map" class="lc-talk-map-canvas" aria-label="2D world map of conference talk locations"></div>
+        <div id="lc-talk-map" class="lc-talk-map-canvas" aria-label="Map of selected conference and research presentation locations"></div>
         <div id="lc-talk-map-hovercard" class="lc-talk-map-hovercard" aria-hidden="true"></div>
       </div>
 
       <div class="lc-talk-map-caption">
         <span class="lc-talk-map-dot"></span>
-        <span>Circle size reflects the number of presentations associated with each visited venue or city in the current year view.</span>
+        <span>Markers show the locations represented in this selection. Circle size reflects the number of mapped records at each location in the selected years.</span>
       </div>
     </div>
   </section>
@@ -681,7 +644,7 @@ classes: wide lc-interior-shell
     <div class="lc-section-head lc-section-head-compact">
       <div>
         <span class="lc-section-kicker">Archive</span>
-        <h2>Talk record</h2>
+        <h2>Selected presentation record</h2>
       </div>
     </div>
 
@@ -732,7 +695,7 @@ classes: wide lc-interior-shell
   };
 
   function getScopeLabel(year) {
-    return year === 'all' ? 'All years' : year;
+    return year === 'all' ? 'All listed years' : year;
   }
 
   function aggregateTalks(data) {
@@ -803,7 +766,6 @@ classes: wide lc-interior-shell
   applyBaseLayer();
 
   const markerGroup = L.layerGroup().addTo(map);
-  const taiwanLayerGroup = L.layerGroup().addTo(map);
 
   function computeBounds(locations) {
     if (!locations || !locations.length) return null;
@@ -911,60 +873,6 @@ classes: wide lc-interior-shell
     document.getElementById('lc-stat-scope').textContent = getScopeLabel(year);
   }
 
-  function drawTaiwanBirthmark() {
-    taiwanLayerGroup.clearLayers();
-
-    const taiwanIslandApprox = [
-      [25.38, 121.55],
-      [25.24, 122.02],
-      [24.55, 121.95],
-      [23.72, 121.64],
-      [22.95, 121.18],
-      [22.22, 120.82],
-      [21.90, 120.70],
-      [22.05, 120.26],
-      [22.64, 120.02],
-      [23.45, 120.08],
-      [24.20, 120.38],
-      [24.86, 120.82],
-      [25.38, 121.55]
-    ];
-
-    const blue = '#0000CD';
-
-    const island = L.polygon(taiwanIslandApprox, {
-      color: blue,
-      weight: 1.4,
-      opacity: 0.90,
-      fillColor: blue,
-      fillOpacity: isDark() ? 0.48 : 0.40,
-      interactive: false
-    }).addTo(taiwanLayerGroup);
-
-    const connector = L.polyline([[23.70, 121.02], [23.92, 123.15]], {
-      color: blue,
-      weight: 1.4,
-      opacity: isDark() ? 0.72 : 0.62,
-      dashArray: '4 6',
-      interactive: false
-    }).addTo(taiwanLayerGroup);
-
-    const labelIcon = L.divIcon({
-      className: 'lc-taiwan-birth-label',
-      html: '<span class="lc-taiwan-birth-label-inner"><span class="lc-taiwan-birth-label-dot"></span>Louis born here!</span>',
-      iconSize: [154, 28],
-      iconAnchor: [0, 14]
-    });
-
-    const label = L.marker([23.96, 123.18], {
-      icon: labelIcon,
-      interactive: false,
-      keyboard: false
-    }).addTo(taiwanLayerGroup);
-
-    return { island, connector, label };
-  }
-
   function drawMarkers(locations) {
     markerGroup.clearLayers();
     const c = colors();
@@ -1006,7 +914,6 @@ classes: wide lc-interior-shell
       });
     });
 
-    drawTaiwanBirthmark();
   }
 
   function getFilteredTalks(year) {

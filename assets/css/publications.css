@@ -1,0 +1,83 @@
+/* Publication-specific elements; shared page and card styles live in academic-portfolio.css. */
+.rp-publications .rp-publication-category + .rp-publication-category {
+  margin-top: 2.5rem;
+}
+
+.rp-publications .rp-publication-category > h3 {
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--lc-border);
+}
+
+.rp-publications .rp-bibliography .list__item {
+  margin: 0 0 1.2rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--lc-border);
+}
+
+.rp-publications .archive__item-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.rp-publications .archive__item p,
+.rp-publications .archive__item-excerpt {
+  margin: 0.6rem 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.rp-citation-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  margin: 1.4rem 0;
+}
+
+.rp-citation-metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.25rem;
+}
+
+.rp-citation-metrics dt {
+  color: var(--lc-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.rp-citation-metrics dd {
+  margin: 0;
+  color: var(--lc-heading);
+  font-size: 1.55rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-citation-history {
+  max-width: 36rem;
+  margin: 1.5rem 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--lc-border);
+  border-radius: 12px;
+  background: var(--lc-surface);
+}
+
+.rp-citation-history summary {
+  cursor: pointer;
+  color: var(--lc-heading);
+  font-weight: 600;
+}
+
+.rp-citation-history table {
+  width: 100%;
+  margin: 1rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-citation-history caption {
+  text-align: left;
+  padding: 0.5rem 0;
+  color: var(--lc-muted);
+  font-size: 0.85rem;
+}

@@ -1,69 +1,60 @@
-# Dr Louis Chen – Academic Website
+# Dr Louis Chen — research portfolio
 
-This repository hosts the personal academic website of **Dr Louis Chen**, a Postdoctoral Research Associate at Imperial College London, focusing on scalable distributed quantum computing, architectures, and error correction.
+Jekyll source for [louisanity.github.io](https://louisanity.github.io/), built on Academic Pages. The portfolio connects a research programme in distributed quantum computing, quantum AI and quantum–HPC with publications, projects, teaching and collaborative activities.
 
-The site presents information about Dr Chen’s research, publications, teaching, talks, and professional activities.
+## Content structure
 
-🌐 **Website URL**  
-[https://louisanity.github.io](https://louisanity.github.io)
+| Website area | Source |
+| --- | --- |
+| Homepage and shared research identity | `_pages/about.md`, `_data/academic.yml` |
+| Research overview and six programme/theme pages | `_pages/Research.html`, `_Research/` |
+| Publication archive | `_publications/`, `_pages/publications.html` |
+| Selected scientific contributions | `_data/selected_publications.yml`, `_includes/selected-publications.html` |
+| Projects and research software | `_data/projects.yml`, `_pages/projects.html` |
+| Collaborations and mentorship | `_pages/collaborations.html` |
+| Teaching overview and activity records | `_pages/teaching.html`, `_teaching/` |
+| Academic CV | `_pages/cv.md`, `_data/academic_cv.yml`, shared appointments/projects/teaching data |
+| Conference and research presentations | `_pages/talks.html`, `_talks/`, `_data/talk_locations.yml` |
+| Navigation | `_data/navigation.yml` |
+| Shared portfolio layout and styles | `_layouts/portfolio.html`, `assets/css/academic-portfolio.css` |
+| Bibliography-specific styles | `assets/css/publications.css` |
 
----
+The original research and publication permalinks are preserved. `/cv-json/` redirects to the maintained CV. The legacy `_data/cv.json` is an unused template; it must not be used for the public CV. Template demonstration posts and the Markdown demonstration pages are unpublished.
 
-## 📋 Site Contents
+## Local development
 
-The website includes:
+Install Ruby and Bundler, then run:
 
-- **[Publications](./_publications)**  
-  Peer-reviewed articles and conference papers in quantum engineering and quantum information science.
+```bash
+bundle install
+bundle exec jekyll serve
+```
 
-- **[Research](./_Research)**  
-  Overview of ongoing projects in distributed quantum algorithms, quantum error correction, and hybrid quantum-classical systems.
+To build the production HTML:
 
-- **[Talks](./_talks)**  
-  Invited presentations, conference talks, and seminar contributions.
+```bash
+bundle exec jekyll build
+```
 
-- **[Teaching](./_teaching)**  
-  Teaching and supervision activities at Imperial College London.
+The generated website is written to `_site/`. GitHub Pages uses the repository's existing publishing configuration; a feature branch or pull request does not by itself publish the changes.
 
-- **[CV](./files/CV.pdf)**  
-  Downloadable curriculum vitae.
+If editing the existing navigation or theme JavaScript, rebuild its checked-in bundle:
 
-- **Mentorship Programme**  
-  Resources and tutorials related to quantum computing and networking.
+```bash
+npm install
+npm run build:js
+```
 
----
+`assets/js/portfolio.js` provides the optional print control on the CV. The content remains available without it.
 
-## 🎓 Biography
+## Maintaining content
 
-Dr Louis Chen is a Postdoctoral Research Associate in the group of Prof. Kin K. Leung at Imperial College London. His research is supported by the EPSRC-funded project *Distributed Quantum Computing and Applications* (EP/W032643/1). He works on:
+- Update appointment titles in `_data/academic.yml`. Keep current appointments distinct from previous experience.
+- Add verified projects to `_data/projects.yml`. Optional `role` and `award_reference` fields are displayed only when supplied. State individual funding roles and shares explicitly; do not infer PI status from participation.
+- Keep full publication metadata in `_publications/`. Use `category: preprints` and `status: preprint` for preprints; `status: accepted` is supported for accepted work awaiting final details.
+- Select a publication by its exact `permalink` in `_data/selected_publications.yml`. Titles, venues, years and links are taken from the publication record, avoiding duplicate bibliographic text.
+- Record teaching roles precisely (lecturer, guest lecturer or invited lecturer), and separate intended learning objectives from measured outcomes.
+- Keep prospective research plans explicitly prospective. Add named group members, formal supervision or funded vacancies only when the details are confirmed and appropriate to publish.
+- The Google Scholar workflow maintains `_data/scholar.yml`. The publications page renders its saved snapshot date and available years; no annual template edit is required.
 
-- Scalable distributed quantum computing architectures
-- Quantum error correction and fault tolerance
-- Quantum-classical hybrid optimisation algorithms
-- Modular compilation and simulation strategies
-
-Previously, Dr Chen completed his MSc and PhD in Quantum Engineering at Imperial College London. Before academia, he was an R&D Device Engineer at TSMC.
-
----
-
-## 🏛 Affiliations
-
-- **Imperial QuEST** – Centre for Quantum Engineering, Science and Technology
-- **Imperial X**
-
----
-
-## 🛠️ Repository Structure
-
-This repository is generated from [academicpages](https://github.com/academicpages/academicpages.github.io) and organised as follows:
-
-- `_pages/` – Static content pages (About, CV, etc.)
-- `_publications/` – Publication entries
-- `_Research/` – Research highlights
-- `_talks/` – Talk entries
-- `_teaching/` – Teaching materials
-- `_data/navigation.yml` – Navigation menu configuration
-- `assets/`, `images/`, `files/` – Supporting files (PDFs, images, datasets)
-- `scripts/` and `markdown_generator/` – Helper scripts to generate markdown entries
-
----
+See `docs/faculty-portfolio-review.md` for the editorial rationale and factual items to confirm before publishing this revision.

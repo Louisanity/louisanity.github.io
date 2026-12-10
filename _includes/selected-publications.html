@@ -1,0 +1,18 @@
+{% assign selection_limit = include.limit | default: site.data.selected_publications.size %}
+<div class="rp-grid rp-grid--2 rp-selected-publications">
+  {% for selection in site.data.selected_publications limit: selection_limit %}
+    {% assign publication = site.publications | where: "permalink", selection.permalink | first %}
+    {% if publication %}
+      <article class="rp-card">
+        {% if selection.theme %}<p class="rp-eyebrow">{{ selection.theme | escape }}</p>{% endif %}
+        <h3><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h3>
+        <p class="rp-card-meta">{% if publication.status == 'accepted' %}Accepted · {% elsif publication.status == 'preprint' or publication.category == 'preprints' %}Preprint · {% endif %}{{ publication.venue | escape }} · {{ publication.date | date: "%Y" }}</p>
+        <p>{{ selection.contribution | escape }}</p>
+        <div class="rp-actions">
+          <a class="rp-link" href="{{ publication.url | relative_url }}">Publication details<span class="sr-only">: {{ publication.title | escape }}</span></a>
+          {% if publication.paperurl and publication.paperurl != empty %}<a class="rp-link" href="{{ publication.paperurl | escape }}">Read paper<span class="sr-only">: {{ publication.title | escape }}</span></a>{% endif %}
+        </div>
+      </article>
+    {% endif %}
+  {% endfor %}
+</div>

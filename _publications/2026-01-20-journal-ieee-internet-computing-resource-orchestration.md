@@ -2,6 +2,7 @@
 title: "Adaptive Resource Orchestration for Distributed Quantum Computing Systems"
 collection: publications
 category: manuscripts
+status: accepted
 permalink: /publication/2026-ieee-internet-computing-adaptive-resource-orchestration
 excerpt: "A distributed quantum-computing orchestration framework for scalable entanglement generation, scheduling, and quantum-HPC operation."
 date: 2026-01-20

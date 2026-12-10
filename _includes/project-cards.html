@@ -1,0 +1,12 @@
+<div class="rp-grid rp-grid--2">
+  {% for project in site.data.projects %}
+  <article class="rp-card">
+    <p class="rp-card-meta">{{ project.support | escape }}{% if project.year %} · {{ project.year }}{% endif %}</p>
+    <h3>{{ project.title | escape }}</h3>
+    <p>{{ project.focus | escape }}</p>
+    {% if project.role %}<p><strong>Role:</strong> {{ project.role | escape }}</p>{% endif %}
+    {% if project.award_reference %}<p><strong>Award reference:</strong> {{ project.award_reference | escape }}</p>{% endif %}
+    <a class="rp-link" href="{{ project.research_url | relative_url }}">{{ project.research_label | escape }} <span aria-hidden="true">↗</span></a>
+  </article>
+  {% endfor %}
+</div>

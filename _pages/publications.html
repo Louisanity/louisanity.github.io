@@ -1,471 +1,97 @@
 ---
-layout: archive
+layout: portfolio
 title: "Publications"
+description: "Selected contributions and a complete bibliography across distributed quantum computing, quantum learning, photonic architectures and quantum–HPC integration."
 permalink: /publications/
 author_profile: false
-classes: wide lc-interior-shell
+portfolio: true
 ---
 
-{% include base_path %}
 {% assign scholar = site.data.scholar %}
-{% assign scholar_profile = scholar.profile_url | default: "https://scholar.google.com/citations?user=KoUPm0MAAAAJ&hl=en" %}
+{% assign scholar_profile = scholar.profile_url | default: site.author.googlescholar %}
 
-{% assign total_cites = scholar.metrics.citations.all | default: 793 | plus: 0 %}
-{% assign since_cites = scholar.metrics.citations.since_2021 | default: 791 | plus: 0 %}
-{% assign h_index = scholar.metrics.h_index.all | default: 18 | plus: 0 %}
-{% assign i10_index = scholar.metrics.i10_index.all | default: 25 | plus: 0 %}
-{% assign last_updated = scholar.last_updated | default: "2026-06-07" %}
-
-{% assign y2022 = 0 %}
-{% assign y2023 = 0 %}
-{% assign y2024 = 0 %}
-{% assign y2025 = 0 %}
-{% assign y2026 = 0 %}
-
-{% if scholar.yearly_citations %}
-  {% assign y2022 = scholar.yearly_citations["2022"] | default: 0 | plus: 0 %}
-  {% assign y2023 = scholar.yearly_citations["2023"] | default: 0 | plus: 0 %}
-  {% assign y2024 = scholar.yearly_citations["2024"] | default: 0 | plus: 0 %}
-  {% assign y2025 = scholar.yearly_citations["2025"] | default: 0 | plus: 0 %}
-  {% assign y2026 = scholar.yearly_citations["2026"] | default: 0 | plus: 0 %}
-{% elsif scholar.yearly %}
-  {% for point in scholar.yearly %}
-    {% assign point_year = point.year | append: "" %}
-    {% assign point_cites = point.citations | default: 0 | plus: 0 %}
-
-    {% if point_year == "2022" %}
-      {% assign y2022 = point_cites %}
-    {% elsif point_year == "2023" %}
-      {% assign y2023 = point_cites %}
-    {% elsif point_year == "2024" %}
-      {% assign y2024 = point_cites %}
-    {% elsif point_year == "2025" %}
-      {% assign y2025 = point_cites %}
-    {% elsif point_year == "2026" %}
-      {% assign y2026 = point_cites %}
-    {% endif %}
-  {% endfor %}
-{% endif %}
-
-{% assign max_cites = y2022 %}
-{% if y2023 > max_cites %}{% assign max_cites = y2023 %}{% endif %}
-{% if y2024 > max_cites %}{% assign max_cites = y2024 %}{% endif %}
-{% if y2025 > max_cites %}{% assign max_cites = y2025 %}{% endif %}
-{% if y2026 > max_cites %}{% assign max_cites = y2026 %}{% endif %}
-{% if max_cites == 0 %}{% assign max_cites = 1 %}{% endif %}
-
-{% assign h2022 = y2022 | times: 100.0 | divided_by: max_cites %}
-{% assign h2023 = y2023 | times: 100.0 | divided_by: max_cites %}
-{% assign h2024 = y2024 | times: 100.0 | divided_by: max_cites %}
-{% assign h2025 = y2025 | times: 100.0 | divided_by: max_cites %}
-{% assign h2026 = y2026 | times: 100.0 | divided_by: max_cites %}
-
-{% if y2022 > 0 and h2022 < 3 %}{% assign h2022 = 3 %}{% endif %}
-{% if y2023 > 0 and h2023 < 3 %}{% assign h2023 = 3 %}{% endif %}
-{% if y2024 > 0 and h2024 < 3 %}{% assign h2024 = 3 %}{% endif %}
-{% if y2025 > 0 and h2025 < 3 %}{% assign h2025 = 3 %}{% endif %}
-{% if y2026 > 0 and h2026 < 3 %}{% assign h2026 = 3 %}{% endif %}
-
-<style>
-  .page__title,
-  .archive__subtitle {
-    display: none !important;
-  }
-
-  /* Publications-page Scholar chart hotfix.
-     Use a unique pc-* namespace to avoid conflicts with older lc-scholar styles. */
-  .pc-scholar-card {
-    width: min(100%, 430px);
-    border: 1px solid var(--lc-border);
-    border-radius: 28px;
-    background:
-      radial-gradient(circle at 12% 8%, var(--lc-blue-soft), transparent 34%),
-      linear-gradient(180deg, rgba(255,255,255,0.78), rgba(255,255,255,0.96));
-    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 1.12rem;
-  }
-
-  html[data-theme="dark"] .pc-scholar-card {
-    background:
-      radial-gradient(circle at 12% 8%, rgba(184,199,255,0.14), transparent 34%),
-      linear-gradient(180deg, rgba(31,33,37,0.80), rgba(31,33,37,0.96));
-    box-shadow: 0 18px 48px rgba(0,0,0,0.28);
-  }
-
-  .pc-scholar-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 0.92rem;
-  }
-
-  .pc-scholar-kicker {
-    display: block;
-    color: var(--lc-muted);
-    font-size: 0.72rem;
-    font-weight: 950;
-    letter-spacing: 0.09em;
-    line-height: 1;
-    text-transform: uppercase;
-    margin-bottom: 0.34rem;
-  }
-
-  .pc-scholar-title {
-    margin: 0;
-    color: var(--lc-heading);
-    font-size: clamp(1.22rem, 2.2vw, 1.55rem);
-    line-height: 1.05;
-    letter-spacing: -0.04em;
-    font-weight: 950;
-  }
-
-  .pc-scholar-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--lc-blue) !important;
-    border: 1px solid var(--lc-border);
-    border-radius: 999px;
-    background: var(--lc-surface);
-    padding: 0.42rem 0.62rem;
-    font-size: 0.78rem;
-    font-weight: 900;
-    line-height: 1;
-    white-space: nowrap;
-    text-decoration: none !important;
-  }
-
-  .pc-scholar-link:hover {
-    border-color: var(--lc-border-strong);
-    background: var(--lc-blue-soft);
-  }
-
-  .pc-scholar-metrics {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr;
-    gap: 0.62rem;
-    margin-bottom: 1rem;
-  }
-
-  .pc-scholar-metric {
-    border: 1px solid var(--lc-border);
-    border-radius: 18px;
-    background: rgba(255,255,255,0.66);
-    padding: 0.74rem 0.72rem;
-  }
-
-  html[data-theme="dark"] .pc-scholar-metric {
-    background: rgba(255,255,255,0.035);
-  }
-
-  .pc-scholar-metric strong {
-    display: block;
-    color: var(--lc-blue);
-    font-size: clamp(1.06rem, 1.6vw, 1.42rem);
-    line-height: 1;
-    letter-spacing: -0.035em;
-    font-weight: 950;
-    margin-bottom: 0.22rem;
-  }
-
-  .pc-scholar-metric span {
-    display: block;
-    color: var(--lc-muted);
-    font-size: 0.76rem;
-    line-height: 1.25;
-    font-weight: 800;
-  }
-
-  .pc-scholar-chart-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    margin: 0.15rem 0 0.7rem;
-  }
-
-  .pc-scholar-chart-head span {
-    color: var(--lc-heading);
-    font-size: 0.9rem;
-    font-weight: 900;
-    line-height: 1.2;
-  }
-
-  .pc-scholar-chart-head small {
-    color: var(--lc-muted);
-    font-size: 0.76rem;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-
-  .pc-scholar-bars {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.62rem;
-    align-items: end;
-    min-height: 174px;
-    padding: 0.7rem 0.35rem 0.2rem;
-    border-radius: 20px;
-    border: 1px solid var(--lc-border);
-    background:
-      linear-gradient(to top, var(--lc-blue-softer) 1px, transparent 1px),
-      linear-gradient(to right, var(--lc-blue-softer) 1px, transparent 1px),
-      rgba(255,255,255,0.42);
-    background-size: 100% 34px, 25% 100%, auto;
-  }
-
-  html[data-theme="dark"] .pc-scholar-bars {
-    background:
-      linear-gradient(to top, rgba(184,199,255,0.10) 1px, transparent 1px),
-      linear-gradient(to right, rgba(184,199,255,0.08) 1px, transparent 1px),
-      rgba(255,255,255,0.025);
-    background-size: 100% 34px, 25% 100%, auto;
-  }
-
-  .pc-scholar-bar-group {
-    display: grid;
-    grid-template-rows: 1.1rem 118px 1.05rem;
-    justify-items: center;
-    align-items: end;
-    gap: 0.34rem;
-    min-width: 0;
-  }
-
-  .pc-scholar-value {
-    color: var(--lc-muted);
-    font-size: 0.76rem;
-    line-height: 1;
-    font-weight: 900;
-  }
-
-  .pc-scholar-track {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    width: min(100%, 38px);
-    height: 118px;
-    padding: 4px;
-    border: 1px solid var(--lc-border);
-    border-radius: 999px;
-    background: rgba(255,255,255,0.70);
-    overflow: hidden;
-  }
-
-  html[data-theme="dark"] .pc-scholar-track {
-    background: rgba(255,255,255,0.04);
-  }
-
-  .pc-scholar-fill {
-    width: 100%;
-    min-height: 0;
-    border-radius: 999px;
-    background: linear-gradient(180deg, var(--lc-blue-2), var(--lc-blue));
-    box-shadow: 0 10px 22px var(--lc-blue-soft);
-  }
-
-  .pc-scholar-year {
-    color: var(--lc-muted);
-    font-size: 0.74rem;
-    line-height: 1;
-    font-weight: 900;
-  }
-
-  .pc-scholar-foot {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.8rem;
-    margin-top: 0.82rem;
-    padding-top: 0.78rem;
-    border-top: 1px solid var(--lc-border);
-    color: var(--lc-muted);
-    font-size: 0.74rem;
-    line-height: 1.35;
-    font-weight: 780;
-  }
-
-  .pc-scholar-foot span:last-child {
-    text-align: right;
-  }
-
-  @media (max-width: 980px) {
-    .pc-scholar-card {
-      width: 100%;
-      max-width: 560px;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .pc-scholar-card {
-      padding: 0.95rem;
-      border-radius: 22px;
-    }
-
-    .pc-scholar-top,
-    .pc-scholar-foot {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .pc-scholar-foot span:last-child {
-      text-align: left;
-    }
-
-    .pc-scholar-metrics {
-      grid-template-columns: 1fr;
-    }
-
-    .pc-scholar-bars {
-      gap: 0.42rem;
-      min-height: 150px;
-    }
-
-    .pc-scholar-bar-group {
-      grid-template-rows: 1rem 96px 1rem;
-    }
-
-    .pc-scholar-track {
-      height: 96px;
-      width: min(100%, 32px);
-    }
-  }
-</style>
-
-<div class="lc-modern-page lc-publications-page lc-interior-page">
-  <section class="lc-page-hero lc-page-hero-compact lc-scholar-hero" aria-label="Publications introduction">
-    <div class="lc-page-hero-copy">
-      <div class="lc-eyebrow">
-        <span class="lc-status-dot"></span>
-        Research outputs
-      </div>
-
-      <h1>Publications &amp; selected outputs</h1>
-
-      <p>
-        Journal articles, conference papers, preprints, and applied research outputs spanning distributed quantum computing,
-        quantum machine learning, photonic quantum computing, quantum-HPC benchmarking, and practical quantum sensing technologies.
-      </p>
-
-      <div class="lc-cta-row lc-cta-row-compact">
-        <a class="lc-button" href="{{ scholar_profile }}" target="_blank" rel="noopener">Google Scholar</a>
-        <a class="lc-button-secondary" href="{{ '/research/' | relative_url }}">Research themes</a>
-        <a class="lc-button-secondary" href="{{ '/cv/' | relative_url }}">CV</a>
-      </div>
+<div class="rp-page rp-publications">
+  <section class="rp-section" aria-labelledby="selected-contributions">
+    <div class="rp-section-heading">
+      <p class="rp-eyebrow">Research in focus</p>
+      <h2 id="selected-contributions">Selected scientific contributions</h2>
+      <p>These papers connect the questions in my research programme with specific methods, architectures and computational studies.</p>
     </div>
-
-    <aside class="pc-scholar-card" aria-label="Google Scholar citation metrics">
-      <div class="pc-scholar-top">
-        <div>
-          <span class="pc-scholar-kicker">Google Scholar</span>
-          <h2 class="pc-scholar-title">Citation metrics</h2>
-        </div>
-        <a class="pc-scholar-link" href="{{ scholar_profile }}" target="_blank" rel="noopener">Live profile</a>
-      </div>
-
-      <div class="pc-scholar-metrics">
-        <div class="pc-scholar-metric">
-          <strong>{{ total_cites }}</strong>
-          <span>Citations</span>
-        </div>
-        <div class="pc-scholar-metric">
-          <strong>{{ h_index }}</strong>
-          <span>h-index</span>
-        </div>
-        <div class="pc-scholar-metric">
-          <strong>{{ i10_index }}</strong>
-          <span>i10-index</span>
-        </div>
-      </div>
-
-      <div class="pc-scholar-chart-head">
-        <span>Citations by year</span>
-        <small>2022–2026</small>
-      </div>
-
-      <div class="pc-scholar-bars" role="img" aria-label="Google Scholar citations by year from 2022 to 2026">
-        <div class="pc-scholar-bar-group">
-          <span class="pc-scholar-value">{{ y2022 }}</span>
-          <div class="pc-scholar-track">
-            <div class="pc-scholar-fill" style="height: {{ h2022 }}%;" title="2022: {{ y2022 }} citations"></div>
-          </div>
-          <span class="pc-scholar-year">2022</span>
-        </div>
-
-        <div class="pc-scholar-bar-group">
-          <span class="pc-scholar-value">{{ y2023 }}</span>
-          <div class="pc-scholar-track">
-            <div class="pc-scholar-fill" style="height: {{ h2023 }}%;" title="2023: {{ y2023 }} citations"></div>
-          </div>
-          <span class="pc-scholar-year">2023</span>
-        </div>
-
-        <div class="pc-scholar-bar-group">
-          <span class="pc-scholar-value">{{ y2024 }}</span>
-          <div class="pc-scholar-track">
-            <div class="pc-scholar-fill" style="height: {{ h2024 }}%;" title="2024: {{ y2024 }} citations"></div>
-          </div>
-          <span class="pc-scholar-year">2024</span>
-        </div>
-
-        <div class="pc-scholar-bar-group">
-          <span class="pc-scholar-value">{{ y2025 }}</span>
-          <div class="pc-scholar-track">
-            <div class="pc-scholar-fill" style="height: {{ h2025 }}%;" title="2025: {{ y2025 }} citations"></div>
-          </div>
-          <span class="pc-scholar-year">2025</span>
-        </div>
-
-        <div class="pc-scholar-bar-group">
-          <span class="pc-scholar-value">{{ y2026 }}</span>
-          <div class="pc-scholar-track">
-            <div class="pc-scholar-fill" style="height: {{ h2026 }}%;" title="2026: {{ y2026 }} citations"></div>
-          </div>
-          <span class="pc-scholar-year">2026</span>
-        </div>
-      </div>
-
-      <div class="pc-scholar-foot">
-        <span>Since 2021: {{ since_cites }} citations</span>
-        <span>Updated {{ last_updated }}</span>
-      </div>
-    </aside>
+    {% include selected-publications.html %}
+    <div class="rp-actions">
+      <a class="rp-button rp-button--secondary" href="{{ '/research/' | relative_url }}">Research programme</a>
+      <a class="rp-button rp-button--secondary" href="#bibliography">Complete bibliography</a>
+      {% if scholar_profile and scholar_profile != empty %}<a class="rp-link" href="{{ scholar_profile | escape }}">Google Scholar</a>{% endif %}
+    </div>
   </section>
 
-  <section class="lc-section lc-archive-section">
-    <div class="lc-section-head lc-section-head-compact">
-      <div>
-        <span class="lc-section-kicker">Complete list</span>
-        <h2>Research archive</h2>
-      </div>
+  <section class="rp-section" aria-labelledby="bibliography">
+    <div class="rp-section-heading">
+      <p class="rp-eyebrow">Complete list</p>
+      <h2 id="bibliography">Research publications</h2>
+      <p>Journal articles, conference and workshop contributions, and preprints are listed separately below. Entries marked “Accepted” are awaiting final publication details.</p>
     </div>
-
-    <div class="lc-archive-list lc-publication-list">
+    <div class="rp-bibliography">
       {% if site.publication_category %}
         {% for category in site.publication_category %}
-          {% assign title_shown = false %}
-
-          {% for post in site.publications reversed %}
-            {% if post.category != category[0] %}
-              {% continue %}
-            {% endif %}
-
-            {% unless title_shown %}
-              <div class="lc-archive-group-title">
-                <h3>{{ category[1].title }}</h3>
-              </div>
-              {% assign title_shown = true %}
-            {% endunless %}
-
-            {% include archive-single.html %}
-          {% endfor %}
+          {% assign category_posts = site.publications | where: "category", category[0] | sort: "date" | reverse %}
+          {% if category_posts.size > 0 %}
+            <section class="rp-publication-category" aria-labelledby="category-{{ category[0] | slugify }}">
+              <h3 id="category-{{ category[0] | slugify }}">{{ category[1].title }}</h3>
+              {% if category[0] == "preprints" %}<p class="rp-card-meta">Preprints are manuscripts shared before peer-reviewed publication.</p>{% endif %}
+              {% for post in category_posts %}
+                {% include archive-single.html heading_level=4 %}
+              {% endfor %}
+            </section>
+          {% endif %}
         {% endfor %}
       {% else %}
-        {% for post in site.publications reversed %}
-          {% include archive-single.html %}
+        {% assign publications = site.publications | sort: "date" | reverse %}
+        {% for post in publications %}
+          {% include archive-single.html heading_level=3 %}
         {% endfor %}
       {% endif %}
     </div>
+  </section>
+
+  <section class="rp-section" aria-labelledby="citation-context">
+    <div class="rp-section-heading">
+      <p class="rp-eyebrow">Research visibility</p>
+      <h2 id="citation-context">Citation context</h2>
+      <p>Google Scholar provides a complementary view of how this work is being used. The figures below are a saved snapshot, rather than live counts.</p>
+    </div>
+    {% if scholar.metrics %}
+      <dl class="rp-citation-metrics">
+        {% if scholar.metrics.citations.all != nil %}<div><dt>Citations</dt><dd>{{ scholar.metrics.citations.all }}</dd></div>{% endif %}
+        {% if scholar.metrics.h_index.all != nil %}<div><dt>h-index</dt><dd>{{ scholar.metrics.h_index.all }}</dd></div>{% endif %}
+        {% if scholar.metrics.i10_index.all != nil %}<div><dt>i10-index</dt><dd>{{ scholar.metrics.i10_index.all }}</dd></div>{% endif %}
+      </dl>
+      {% if scholar.last_updated %}<p class="rp-card-meta">Snapshot updated <time datetime="{{ scholar.last_updated | date: '%Y-%m-%d' }}">{{ scholar.last_updated | date: "%d %B %Y" }}</time>.</p>{% endif %}
+      {% if scholar.yearly.size > 0 or scholar.yearly_citations.size > 0 %}
+        <details class="rp-citation-history">
+          <summary>Citations by year</summary>
+          <table>
+            <caption>Annual citation counts in the saved Google Scholar snapshot</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">Citations</th></tr></thead>
+            <tbody>
+              {% if scholar.yearly.size > 0 %}
+                {% assign citation_years = scholar.yearly | sort: "year" %}
+                {% for point in citation_years %}
+                  <tr><th scope="row">{{ point.year }}</th><td>{{ point.citations }}</td></tr>
+                {% endfor %}
+              {% else %}
+                {% assign citation_years = scholar.yearly_citations | sort %}
+                {% for point in citation_years %}
+                  <tr><th scope="row">{{ point[0] }}</th><td>{{ point[1] }}</td></tr>
+                {% endfor %}
+              {% endif %}
+            </tbody>
+          </table>
+        </details>
+      {% endif %}
+    {% else %}
+      <p>Citation metrics are currently unavailable in this snapshot.</p>
+    {% endif %}
+    {% if scholar_profile and scholar_profile != empty %}<p><a class="rp-link" href="{{ scholar_profile | escape }}">View the current Google Scholar profile</a></p>{% endif %}
   </section>
 </div>

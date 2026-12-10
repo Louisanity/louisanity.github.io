@@ -1,0 +1,45 @@
+---
+layout: portfolio
+title: "Collaborations and mentorship"
+description: "Connecting quantum algorithms, learning and computing systems through academic and industrial research."
+permalink: /collaborations/
+author_profile: false
+portfolio: true
+---
+
+<div class="rp-page">
+  <section class="rp-section" aria-labelledby="research-connections">
+    <h2 id="research-connections">Research connections</h2>
+    <p class="rp-section-intro">My work brings together ideas from quantum information, computer science and quantum engineering. These research settings connect fundamental questions with computational methods and applications.</p>
+    <div class="rp-grid rp-grid--3">
+      {% for connection in site.data.academic.connections %}
+      <article class="rp-card">
+        <p class="rp-card-meta"><span role="img" aria-label="{{ connection.country }}">{{ connection.flag }}</span></p>
+        <h3>{{ connection.name }}</h3>
+        <p>{{ connection.context }}.</p>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="rp-supporting-note">Formal appointments are listed in the <a href="{{ '/cv/' | relative_url }}">academic CV</a>. Previous industry experience includes <span role="img" aria-label="Taiwan">🇹🇼</span> TSMC.</p>
+  </section>
+  <section class="rp-section" aria-labelledby="collaborative-questions">
+    <h2 id="collaborative-questions">Questions for collaboration</h2>
+    <div class="rp-grid rp-grid--3">
+      <article class="rp-card"><h3>Distributed architectures and software</h3><p>How should compilation, entanglement generation and resource scheduling be designed together for modular quantum processors?</p><a class="rp-link" href="{{ '/research/distributed-quantum-computing/' | relative_url }}">Distributed computation <span aria-hidden="true">↗</span></a></article>
+      <article class="rp-card"><h3>Quantum learning and photonic computation</h3><p>Which learning tasks and model structures make effective use of quantum resources, and how can we test them under realistic experimental constraints?</p><a class="rp-link" href="{{ '/research/quantum-machine-learning/' | relative_url }}">Quantum learning <span aria-hidden="true">↗</span></a></article>
+      <article class="rp-card"><h3>Quantum–HPC evaluation</h3><p>How do quantum, classical and hybrid methods compare when data preparation, simulation, communication and execution costs are included?</p><a class="rp-link" href="{{ '/research/quantum-compilation-benchmarking/' | relative_url }}">Benchmarking and resources <span aria-hidden="true">↗</span></a></article>
+    </div>
+  </section>
+  <section class="rp-section rp-callout" id="mentorship" aria-labelledby="mentorship-title">
+    <p class="rp-eyebrow">Research development</p>
+    <h2 id="mentorship-title">Mentorship and student projects</h2>
+    <p>My mentoring activities include IBM Quantum, QOSF, QWorld QIntern and the Imperial Quantum Technology Society. I aim to help early-career researchers develop tractable questions, evaluate methods critically and communicate their findings clearly.</p>
+    <p>For a project discussion, please describe your background, the research question that interests you and the skills you would like to develop.</p>
+    <div class="rp-actions"><a class="rp-button" href="mailto:{{ site.author.email }}">Discuss a research project</a><a class="rp-button rp-button--secondary" href="{{ '/teaching/' | relative_url }}">Teaching and learning</a></div>
+  </section>
+  <section class="rp-section" aria-labelledby="community-service">
+    <h2 id="community-service">Academic community</h2>
+    <p>I contribute through editorial and reviewing work, workshop organisation and research presentations. These activities support the exchange of methods and evidence across the quantum computing community.</p>
+    <div class="rp-actions"><a class="rp-link" href="{{ '/cv/#academic-service' | relative_url }}">Academic service <span aria-hidden="true">↗</span></a><a class="rp-link" href="{{ '/talks/' | relative_url }}">Talks and presentations <span aria-hidden="true">↗</span></a></div>
+  </section>
+</div>

@@ -2,6 +2,7 @@
 title: "Extensible Universal Photonic Quantum Computing with Nonlinearity"
 collection: publications
 category: manuscripts
+status: accepted
 permalink: /publication/2026-nature-photonics-extensible-universal-photonic-quantum-computing
 excerpt: "Nature Photonics article on extensible universal photonic quantum computing enabled by nonlinearity."
 date: 2026-07-01

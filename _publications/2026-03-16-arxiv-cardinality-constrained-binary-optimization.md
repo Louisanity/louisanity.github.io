@@ -1,7 +1,8 @@
 ---
 title: "Towards Exponential Quantum Improvements in Solving Cardinality-Constrained Binary Optimization"
 collection: publications
-category: manuscripts
+category: preprints
+status: preprint
 permalink: /publication/2026-cardinality-constrained-binary-optimization
 excerpt: "A Grover-based quantum algorithm and hybrid framework for fixed-cardinality binary optimization."
 date: 2026-03-16

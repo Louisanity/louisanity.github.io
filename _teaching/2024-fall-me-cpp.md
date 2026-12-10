@@ -1,73 +1,52 @@
 ---
-title: "An Introduction to the Imperative Part of C++"
+title: An Introduction to the Imperative Part of C++
 collection: teaching
-type: "Postgraduate course"
-code: ME-GR-CPP2024 
+type: Postgraduate course
+code: ME-GR-CPP2024
 permalink: teaching/2024-fall-me-cpp
-venue: "Taipei Medical University, Department of Medical Engineering"
+venue: Taipei Medical University, Department of Medical Engineering
 date: 2024-09-30
-location: "Taipei, Taiwan"
+location: Taipei, Taiwan
+layout: portfolio
+role: Lecturer
+description: 12 lectures and associated practical sessions in C++ programming for
+  postgraduate students in medical engineering.
+excerpt: 12 lectures and associated practical sessions in C++ programming for postgraduate
+  students in medical engineering.
+author_profile: false
+portfolio: true
 ---
 
-## Teaching Overview
-This course provides a comprehensive introduction to programming through the imperative core of the C++ language. It is designed specifically for postgraduate students in the Department of Medical Engineering at Taipei Medical University, many of whom come from non-computing backgrounds. The course content is adapted from a long-established version taught at Imperial College London, with a strong emphasis on practical problem-solving using ANSI/ISO standard C++ and the GNU g++ compiler.
+<div class="rp-page">
+  <section class="rp-section" aria-labelledby="teaching-role">
+    <p class="rp-eyebrow">Lecturer · 2024</p>
+    <h2 id="teaching-role">Taipei Medical University, Department of Medical Engineering</h2>
+    <p class="rp-card-meta">Postgraduate course · Module ME-GR-CPP2024</p>
+    <p class="rp-lead">I delivered 12 lectures and supervised the associated practical sessions for this postgraduate course at Taipei Medical University. The course introduced the imperative core of C++ to students from a range of disciplinary backgrounds, connecting programming fundamentals with computational problems in medical engineering.</p>
+  </section>
 
-Students engage in a structured sequence of lectures and lab-based exercises using a UNIX-like development environment. By the end of the course, they gain hands-on experience in core programming constructs, procedural abstraction, debugging, and file I/O — essential skills for computational biomedical applications.
+  <section class="rp-section" aria-labelledby="teaching-section-1">
+    <h2 id="teaching-section-1">Teaching contribution</h2>
+    <p>The course used a UNIX-like development environment and the GNU C++ compiler. Teaching combined explanations of language features with worked examples, programming exercises and debugging practice.</p>
+  </section>
 
-## Teaching Contributions
-As the lecturer, I delivered all lectures and supervised the associated practical sessions, covering the following topics:
+  <section class="rp-section" aria-labelledby="teaching-section-2">
+    <h2 id="teaching-section-2">Topics covered</h2>
+    <ul class="rp-list"><li>Program structure, compilation, data types, expressions and input/output.</li><li>Control flow, functions, arrays, strings and procedural abstraction.</li><li>Pointers, dynamic memory, file streams and introductory classes.</li><li>Recursion, linked structures and debugging with assertions and development tools.</li></ul>
+  </section>
 
-- **Lecture 1: Introduction to Programming with C++**  
-  History of C++, program structure, compilation, and first program walkthrough.
+  <section class="rp-section" aria-labelledby="teaching-section-3">
+    <h2 id="teaching-section-3">Assessment</h2>
+    <p>The assessment comprised a written examination (60%) and a programming project (40%). The project involved implementing, documenting and evaluating a modular C++ application relevant to scientific or biomedical computation.</p>
+  </section>
 
-- **Lecture 2: Data Types and Variables**  
-  Primitive types, identifiers, constants, type casting, and enumerations.
+  <section class="rp-section" aria-labelledby="teaching-section-4">
+    <h2 id="teaching-section-4">Learning objectives</h2>
+    <p>The course was designed to help students write and debug structured programs, explain core language constructs and organise a small computational project. Practical exercises connected these skills with the development of reliable research software.</p>
+  </section>
 
-- **Lecture 3: Expressions and Input/Output**  
-  Arithmetic expressions, shorthand operators, and standard I/O handling.
-
-- **Lecture 4: Control Structures I – Branching**  
-  Conditional logic using `if`, `else`, and `switch` statements.
-
-- **Lecture 5: Control Structures II – Looping**  
-  Iterative constructs: `for`, `while`, `do-while`, nested loops, and scope.
-
-- **Lecture 6: Functions and Modular Design**  
-  Function definitions, parameter passing (by value and reference), and overloading.
-
-- **Lecture 7: Arrays and Strings**  
-  One- and two-dimensional arrays, string handling, and manipulation.
-
-- **Lecture 8: Pointers and Dynamic Memory**  
-  Pointer syntax, dynamic memory management, and pointer arithmetic.
-
-- **Lecture 9: File Handling and Streams**  
-  File I/O using streams, input/output formatting, and error checking.
-
-- **Lecture 10: Introduction to Object-Oriented Concepts**  
-  Basic classes and objects, constructors, and encapsulation.
-
-- **Lecture 11: Recursion and Linked Structures**  
-  Recursive functions, the call stack, and linked list construction.
-
-- **Lecture 12: Debugging and Development Tools**  
-  Use of `g++`, Emacs, and GDB; debugging practices using `assert`, test stubs, and drivers.
-
-## Learning Materials
-
-- **Lecture Notes and Code Examples**  
-  All exercises and examples are written in ANSI/ISO standard C++ and tested using the GNU g++ compiler.
-
-- **Recommended Textbooks**  
-  - *Walter Savitch*, *Problem Solving with C++* (10th Edition), Pearson, 2018.  
-  - *Bjarne Stroustrup*, *Programming Principles and Practice Using C++* (3rd Edition), Pearson, 2024.
-
-## Assessment Framework
-
-- **60% Final Written Examination**  
-  Tests theoretical understanding, code reasoning, and C++ syntax proficiency.
-
-- **40% Programming Project**  
-  A modular software project involving implementation, documentation, and evaluation of a C++ application relevant to biomedical or scientific computation.
-
-This course equips students with foundational programming skills, enabling them to engage with computational methods and develop technical fluency for research or industry applications in medical engineering.
+  <nav class="rp-actions" aria-label="Related teaching pages">
+    <a class="rp-button rp-button--secondary" href="{{ '/teaching/' | relative_url }}">All teaching activities</a>
+    <a class="rp-button rp-button--secondary" href="{{ '/research/' | relative_url }}">Research programme</a>
+  </nav>
+</div>
